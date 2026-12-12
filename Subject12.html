@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Grade 12 Dashboard | LearnHub Ethiopia</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5fc;
+    color: #24344d;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    background: white;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.dashboard-header h2 {
+    color: #2878e5;
+    font-size: 22px;
+}
+
+.dashboard-header span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px;
+}
+
+.welcome-text {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.welcome-text span {
+    color: #2878e5;
+    font-weight: bold;
+}
+
+.section-title {
+    font-size: 28px;
+    margin: 30px 0;
+}
+
+.description {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* SUBJECT CARDS */
+
+.subjects-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.subject-card {
+    background: white;
+    padding: 45px 35px;
+    border-radius: 22px;
+    font-size: 21px;
+    font-weight: bold;
+    color: #24344d;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.subject-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+}
+
+/* LEARNING SECTION */
+
+.learning-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.learning-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.learning-card:hover {
+    transform: translateY(-5px);
+}
+
+.learning-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.learning-card h3 {
+    margin-bottom: 12px;
+}
+
+.learning-card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.free {
+    color: #16834a;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.paid {
+    color: #d97706;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.back-button,
+.logout-button {
+    background: #2878e5;
+    color: white;
+    border: none;
+    padding: 14px 23px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.back-button {
+    margin-bottom: 25px;
+}
+
+.logout-button {
+    margin-top: 40px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .dashboard-header {
+        padding: 22px;
+    }
+
+    .container {
+        padding: 25px 22px;
+    }
+
+    .learning-options {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+    <h2>LearnHub Ethiopia</h2>
+
+    <span>Grade 12 Learning</span>
+
+</header>
+
+<main class="container">
+
+    <div class="welcome-text">
+        Welcome, <span id="welcomeName">Student</span>!
+    </div>
+
+    <p class="description">
+        Continue your Grade 12 learning journey with LearnHub Ethiopia.
+    </p>
+
+    <!-- SUBJECTS -->
+
+    <section id="subjectsSection">
+
+        <h2 class="section-title">Grade 12 Subjects</h2>
+
+        <div class="subjects-container">
+
+            <div class="subject-card" onclick="openSubject('Mathematics')">
+                📘 Mathematics
+            </div>
+
+            <div class="subject-card" onclick="openSubject('Physics')">
+                ⚛ Physics
+            </div>
+
+            <div class="subject-card" onclick="openSubject('Chemistry')">
+                🧪 Chemistry
+            </div>
+
+            <div class="subject-card" onclick="openSubject('Biology')">
+                🧬 Biology
+            </div>
+
+            <div class="subject-card" onclick="openSubject('English')">
+                📖 English
+            </div>
+
+            <div class="subject-card" onclick="openSubject('Information Technology')">
+                💻 Information Technology
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LEARNING MATERIALS -->
+
+    <section id="learningSection" style="display:none;">
+
+        <button class="back-button" onclick="backToSubjects()">
+            ← Back to Subjects
+        </button>
+
+        <h2 class="section-title" id="subjectTitle"></h2>
+
+        <p class="description">
+            Select your learning material.
+        </p>
+
+        <div class="learning-options">
+
+            <div class="learning-card" onclick="openResource('Student Book')">
+
+                <div class="learning-icon">📘</div>
+
+                <h3>Student Book</h3>
+
+                <p>Read textbook chapters and lessons.</p>
+
+                <span class="free">FREE ACCESS</span>
+
+            </div>
+
+            <div class="learning-card" onclick="openResource('Exercise Book')">
+
+                <div class="learning-icon">📚</div>
+
+                <h3>Exercise Book</h3>
+
+                <p>Practice exercises and worked examples.</p>
+
+                <span class="free">FREE ACCESS</span>
+
+            </div>
+
+            <div class="learning-card" onclick="openResource('Worksheets')">
+
+                <div class="learning-icon">📝</div>
+
+                <h3>Worksheets</h3>
+
+                <p>Practice assignments and revision questions.</p>
+
+                <span class="free">FREE ACCESS</span>
+
+            </div>
+
+            <div class="learning-card" onclick="openResource('Examinations')">
+
+                <div class="learning-icon">🎓</div>
+
+                <h3>Examinations</h3>
+
+                <p>Mock exams, tests and revision papers.</p>
+
+                <span class="paid">PAID ACCESS</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <button class="logout-button" onclick="logout()">
+        Log Out
+    </button>
+
+</main>
+
+<footer>
+    © 2026 LearnHub Ethiopia. Your Knowledge. Your Future.
+</footer>
+
+<script>
+
+// CHECK STUDENT REGISTRATION
+
+const studentData = JSON.parse(
+    sessionStorage.getItem("learnHubStudent")
+);
+
+if (!studentData || studentData.grade !== "12") {
+
+    
+} else {
+
+    document.getElementById("welcomeName").textContent =
+        studentData.name;
+
+}
+
+
+// OPEN SUBJECT
+
+function openSubject(subject) {
+
+    sessionStorage.setItem("selectedSubject", subject);
+
+    document.getElementById("subjectsSection").style.display = "none";
+
+    document.getElementById("learningSection").style.display = "block";
+
+    document.getElementById("subjectTitle").textContent =
+        subject + " - Grade 12";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// BACK TO SUBJECTS
+
+function backToSubjects() {
+
+    document.getElementById("learningSection").style.display = "none";
+
+    document.getElementById("subjectsSection").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// OPEN LEARNING MATERIAL
+
+function openResource(resource) {
+
+    const subject = sessionStorage.getItem("selectedSubject");
+
+    sessionStorage.setItem("selectedResource", resource);
+
+    if (resource === "Examinations") {
+
+        alert("Paid examination access will be available soon.");
+
+        return;
+
+    }
+
+    alert(
+        resource + " for " + subject +
+        " will be available soon. Learning materials are being added."
+    );
+
+}
+
+
+// LOGOUT
+
+function logout() {
+
+    if (confirm("Are you sure you want to log out?")) {
+
+        sessionStorage.removeItem("learnHubStudent");
+        sessionStorage.removeItem("selectedSubject");
+        sessionStorage.removeItem("selectedResource");
+
+      
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

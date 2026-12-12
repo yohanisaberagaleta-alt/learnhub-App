@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grade 11 Dashboard | LearnHub Ethiopia</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fc;
+            color: #24344d;
+        }
+
+        /* HEADER */
+
+        .dashboard-header {
+            background: white;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .dashboard-header h2 {
+            color: #2878e5;
+            font-size: 22px;
+        }
+
+        .dashboard-header span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .welcome-text {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-text span {
+            color: #2878e5;
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin: 30px 0;
+            color: #24344d;
+        }
+
+        .description {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* SUBJECT CARDS */
+
+        .subjects-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .subject-card {
+            background: white;
+            padding: 45px 35px;
+            border-radius: 22px;
+            font-size: 21px;
+            font-weight: bold;
+            color: #24344d;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+            background: #f8fbff;
+        }
+
+        /* BACK BUTTON */
+
+        .back-button {
+            background: #2878e5;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        .back-button:hover {
+            background: #155fc0;
+        }
+
+        /* LEARNING MATERIAL CARDS */
+
+        .learning-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .learning-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .learning-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+        }
+
+        .learning-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .learning-card h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .learning-card p {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .free {
+            color: #16834a;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .paid {
+            color: #d97706;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        /* LOGOUT */
+
+        .logout-button {
+            margin-top: 40px;
+            background: #2878e5;
+            color: white;
+            border: none;
+            padding: 17px 45px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #155fc0;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            margin-top: 40px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width: 600px) {
+
+            .dashboard-header {
+                padding: 22px;
+            }
+
+            .dashboard-header h2 {
+                font-size: 19px;
+            }
+
+            .container {
+                padding: 25px 22px;
+            }
+
+            .subject-card {
+                padding: 45px 30px;
+                font-size: 20px;
+            }
+
+            .learning-options {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="dashboard-header">
+
+        <h2>LearnHub Ethiopia</h2>
+
+        <span>Grade 11 Learning</span>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- WELCOME SECTION -->
+
+        <div class="welcome-text">
+            Welcome, <span id="welcomeName">Student</span>!
+        </div>
+
+        <p class="description">
+            Your Grade 11 learning journey starts here.
+        </p>
+
+
+        <!-- SUBJECT SECTION -->
+
+        <section id="subjectsSection">
+
+            <h2 class="section-title">
+                Grade 11 Subjects
+            </h2>
+
+            <div class="subjects-container">
+
+                <div class="subject-card"
+                     onclick="openSubject('Mathematics')">
+                    📘 Mathematics
+                </div>
+
+                <div class="subject-card"
+                     onclick="openSubject('Physics')">
+                    ⚛ Physics
+                </div>
+
+                <div class="subject-card"
+                     onclick="openSubject('Chemistry')">
+                    🧪 Chemistry
+                </div>
+
+                <div class="subject-card"
+                     onclick="openSubject('Biology')">
+                    🧬 Biology
+                </div>
+
+                <div class="subject-card"
+                     onclick="openSubject('English')">
+                    📖 English
+                </div>
+
+                <div class="subject-card"
+                     onclick="openSubject('Information Technology')">
+                    💻 Information Technology
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEARNING MATERIAL SECTION -->
+
+        <section id="learningSection" style="display:none;">
+
+            <button class="back-button" onclick="backToSubjects()">
+                ← Back to Subjects
+            </button>
+
+            <h2 class="section-title" id="subjectTitle">
+                Mathematics - Grade 11
+            </h2>
+
+            <p class="description">
+                Choose your learning material and improve
+                your knowledge.
+            </p>
+
+
+            <div class="learning-options">
+
+                <!-- STUDENT BOOK -->
+
+                <div class="learning-card"
+                     onclick="openResource('Student Book')">
+
+                    <div class="learning-icon">📘</div>
+
+                    <h3>Student Book</h3>
+
+                    <p>
+                        Read your textbook and study
+                        chapters, lessons and explanations.
+                    </p>
+
+                    <span class="free">FREE ACCESS</span>
+
+                </div>
+
+
+                <!-- EXERCISE BOOK -->
+
+                <div class="learning-card"
+                     onclick="openResource('Exercise Book')">
+
+                    <div class="learning-icon">📚</div>
+
+                    <h3>Exercise Book</h3>
+
+                    <p>
+                        Practice questions, worked examples
+                        and additional exercises.
+                    </p>
+
+                    <span class="free">FREE ACCESS</span>
+
+                </div>
+
+
+                <!-- WORKSHEETS -->
+
+                <div class="learning-card"
+                     onclick="openResource('Worksheets')">
+
+                    <div class="learning-icon">📝</div>
+
+                    <h3>Worksheets</h3>
+
+                    <p>
+                        Practice chapter exercises,
+                        assignments and revision questions.
+                    </p>
+
+                    <span class="free">FREE ACCESS</span>
+
+                </div>
+
+
+                <!-- EXAMINATIONS -->
+
+                <div class="learning-card"
+                     onclick="openResource('Examinations')">
+
+                    <div class="learning-icon">🎓</div>
+
+                    <h3>Examinations</h3>
+
+                    <p>
+                        Prepare with mock examinations,
+                        tests and revision papers.
+                    </p>
+
+                    <span class="paid">PAID ACCESS</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+<!-- BIOLOGY PDF READER -->
+
+<div id="pdfReader"
+     class="pdf-reader"
+     style="display:none;">
+
+    <h2 id="pdfTitle">Biology Learning Material</h2>
+
+    <p>Read your selected Biology material below.</p>
+
+    <div class="reader-buttons">
+
+        <a id="openPdf"
+           href="#"
+           target="_blank">
+            Open PDF Separately
+        </a>
+
+        <button onclick="closePdf()">
+            Close PDF
+        </button>
+
+    </div>
+
+    <iframe
+        id="pdfFrame"
+        src=""
+        title="Biology PDF Reader"
+        width="100%"
+        height="700">
+    </iframe>
+
+</div>
+
+
+
+      
+        <!-- LOGOUT -->
+
+        <button class="logout-button" onclick="logout()">
+            Log Out
+        </button>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 LearnHub Ethiopia.
+        Your Knowledge. Your Future.
+
+    </footer>
+
+
+<script>
+
+
+
+/*
+========================================
+       LEARNHUB ETHIOPIA
+       GRADE 11 DASHBOARD
+========================================
+
+1. Check student registration
+2. Display student name
+3. Select subjects
+4. Display learning materials
+5. Open four Biology PDF files
+6. Read PDFs inside LearnHub
+7. Open PDF separately
+8. Close PDF reader
+9. Return to subjects
+10. Log out students
+
+========================================
+*/
+
+
+// ======================================
+// 1. CHECK STUDENT REGISTRATION
+// ======================================
+
+let studentData = null;
+
+try {
+
+    studentData = JSON.parse(
+        sessionStorage.getItem("learnHubStudent") || "null"
+    );
+
+} catch (error) {
+
+    console.error("Student data error:", error);
+
+}
+
+
+if (studentData && studentData.grade === "11") {
+
+    document.getElementById("welcomeName").textContent =
+        studentData.name;
+
+}
+
+
+// ======================================
+// 2. CURRENT SUBJECT
+// ======================================
+
+let currentSubject = "";
+
+
+// ======================================
+// 3. OPEN SUBJECT
+// ======================================
+
+function openSubject(subject) {
+
+    currentSubject = subject;
+
+    sessionStorage.setItem(
+        "selectedSubject",
+        subject
+    );
+
+    document.getElementById("subjectsSection").style.display =
+        "none";
+
+    document.getElementById("learningSection").style.display =
+        "block";
+
+    document.getElementById("subjectTitle").textContent =
+        subject + " - Grade 11";
+
+    closePdf();
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// ======================================
+// 4. BACK TO SUBJECTS
+// ======================================
+
+function backToSubjects() {
+
+    closePdf();
+
+    document.getElementById("learningSection").style.display =
+        "none";
+
+    document.getElementById("subjectsSection").style.display =
+        "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// ======================================
+// 5. BIOLOGY PDF FILES
+// ======================================
+
+const biologyFiles = {
+
+    "Student Book": "Biology STB .pdf",
+
+    "Exercise Book": "Exercise Book.pdf",
+
+    "Worksheets": "Work sheet.pdf",
+
+    "Examinations": "Examinations.pdf"
+
+};
+
+
+// ======================================
+// 6. OPEN SELECTED LEARNING MATERIAL
+// ======================================
+
+function openResource(resource) {
+
+    // CHECK SUBJECT
+
+    if (currentSubject === "") {
+
+        alert("Please select a subject first.");
+
+        return;
+
+    }
+
+
+    // CHECK SELECTED SUBJECT
+
+    if (currentSubject !== "Biology") {
+
+        alert(
+            "PDF materials for " +
+            currentSubject +
+            " will be added soon."
+        );
+
+        return;
+
+    }
+
+
+    // FIND SELECTED PDF FILE
+
+    const selectedFile = biologyFiles[resource];
+
+
+    if (!selectedFile) {
+
+        alert("Learning material not found.");
+
+        return;
+
+    }
+
+
+    // BUILD CORRECT PDF PATH
+    // Subject11.html is inside GRADE 11-12.
+    // Biology folder is inside GRADE 11.
+
+    const pdfPath =
+        "../GRADE%2011/Biology/" +
+        encodeURIComponent(selectedFile);
+
+
+    // DISPLAY PDF TITLE
+
+    document.getElementById("pdfTitle").textContent =
+        "Biology - " + resource;
+
+
+    // LOAD PDF INSIDE LEARNHUB
+
+    document.getElementById("pdfFrame").src =
+        pdfPath;
+
+
+    // OPEN PDF SEPARATELY
+
+    document.getElementById("openPdf").href =
+        pdfPath;
+
+
+    // SHOW PDF READER
+
+    document.getElementById("pdfReader").style.display =
+        "block";
+
+
+    // SAVE SELECTED RESOURCE
+
+    sessionStorage.setItem(
+        "selectedResource",
+        resource
+    );
+
+
+    // SCROLL TO PDF READER
+
+    document.getElementById("pdfReader").scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "start"
+
+    });
+
+}
+
+
+// ======================================
+// 7. CLOSE PDF READER
+// ======================================
+
+function closePdf() {
+
+    const pdfFrame =
+        document.getElementById("pdfFrame");
+
+    const pdfReader =
+        document.getElementById("pdfReader");
+
+
+    // STOP PDF
+
+    if (pdfFrame) {
+
+        pdfFrame.src = "";
+
+    }
+
+
+    // HIDE PDF READER
+
+    if (pdfReader) {
+
+        pdfReader.style.display = "none";
+
+    }
+
+}
+
+
+// ======================================
+// 8. LOGOUT
+// ======================================
+
+function logout() {
+
+    if (confirm("Are you sure you want to log out?")) {
+
+        sessionStorage.removeItem("learnHubStudent");
+
+        sessionStorage.removeItem("selectedSubject");
+
+        sessionStorage.removeItem("selectedResource");
+
+        window.location.href = "Regeneration.html";
+
+    }
+
+}
+
+
+// ======================================
+// END OF GRADE 11 JAVASCRIPT
+// ======================================
+
+
+
+  
+</script>
+  
+
+
+
+
+  
+  
+
+    
+
+</body>
+
+</html>
